@@ -8,6 +8,7 @@
 #include <SDL3/SDL_main.h>
 
 #include "display.h"
+#include "vector.h"
 
 
 // Initialise SDL3
@@ -42,10 +43,17 @@ SDL_AppResult SDL_AppIterate(void* appstate) {
 	SDL_RenderClear(renderer);
 
 	// Drawing code can go here
-	draw_rectangle(100, 100, 400, 150, 0xFFFF0000); // ARGB format
-	draw_grid(0xFF000000, 10); // ARGB format
+	for (int i = 0; i < NUM_CUBE_POINTS; i++) {
+		Vector2D point2D = project_ortho(cube_points[i]);
+		draw_rectangle((int)point2D.x + (window_width/2), (int)point2D.y + (window_height/2), 4, 4, 0xFFFF00); // ARGB format
+	}
+
+	draw_pixel(20, 20, 0xFFFF0000); // ARGB format
+	// draw_rectangle(800, 800, 400, 150, 0xFFFF00FF); // ARGB format
+	// draw_grid(0xFF000000, 10); // ARGB format
+	draw_bg_points(0xFFCCCCCC); // ARGB format
 	render_pixel_buffer();
-	clear_pixel_buffer(0xFFEEEEEE); // ARGB format
+	clear_pixel_buffer(0xFF000000); // ARGB format
 
 	SDL_RenderPresent(renderer);
 

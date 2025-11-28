@@ -1,4 +1,5 @@
 #include "display.h"
+#include "vector.h"
 
 SDL_Window* window = NULL;
 SDL_Renderer* renderer = NULL;
@@ -15,6 +16,20 @@ void setup(void) {
 
 	// Create the texture that we will use to render the pixel buffer to the screen
 	texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, window_width, window_height);
+
+	// Load the array of vectors
+	// Each side of the cube is from -1 to 1 (length = 2), in this 9x9x9 cube
+	int point_index = 0;
+	for (float x = -1.0f; x <= 1.0f; x += 0.25f) {
+		for (float y = -1.0f; y <= 1.0f; y += 0.25f) {
+			for (float z = -1.0f; z <= 1.0f; z += 0.25f) {
+				cube_points[point_index].x = x;
+				cube_points[point_index].y = y;
+				cube_points[point_index].z = z;
+				point_index++;
+			}
+		}
+	}
 }
 
 void draw_grid(uint32_t color, int spacing) {
@@ -34,14 +49,33 @@ void draw_grid(uint32_t color, int spacing) {
 	}
 }
 
+void draw_bg_points(uint32_t color) {
+	if (pixel_buffer != NULL) {
+		for (int y = 0; y < window_height; y += 10) {
+			for (int x = 0; x < window_width; x += 10) {
+				draw_pixel(x, y, color);
+			}
+		}
+	}
+}
+
 void draw_rectangle(int x, int y, int width, int height, uint32_t color) {
 	if (pixel_buffer != NULL) {
 		for (int i = 0; i < height; i++) {
 			for (int j = 0; j < width; j++) {
 				int current_y = y + i;
 				int current_x = x + j;
-				pixel_buffer[current_y * window_width + current_x] = color;
+				draw_pixel(current_x, current_y, color);
 			}
+		}
+	}
+}
+
+void draw_pixel(int x, int y, uint32_t color) {
+	if (pixel_buffer != NULL) {
+		if (x >= 0 && x < window_width && y >= 0 && y < window_height) {
+			// Set the pixel in the buffer
+			pixel_buffer[y * window_width + x] = color;
 		}
 	}
 }
