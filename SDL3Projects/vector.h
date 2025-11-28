@@ -16,5 +16,6 @@ typedef struct {
 } Vector3D;
 
 Vector3D cube_points[];
+Vector3D camera_pos;
 
-Vector2D project_ortho(Vector3D point3D);
+Vector2D project(Vector3D point3D);

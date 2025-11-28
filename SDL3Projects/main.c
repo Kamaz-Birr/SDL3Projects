@@ -44,7 +44,7 @@ SDL_AppResult SDL_AppIterate(void* appstate) {
 
 	// Drawing code can go here
 	for (int i = 0; i < NUM_CUBE_POINTS; i++) {
-		Vector2D point2D = project_ortho(cube_points[i]);
+		Vector2D point2D = project(cube_points[i]);
 		draw_rectangle((int)point2D.x + (window_width/2), (int)point2D.y + (window_height/2), 4, 4, 0xFFFF00); // ARGB format
 	}
 
