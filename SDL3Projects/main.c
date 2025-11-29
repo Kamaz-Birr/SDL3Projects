@@ -65,7 +65,7 @@ SDL_AppResult SDL_AppIterate(void* appstate) {
 	//	draw_rectangle(screen_x, screen_y, 4, 4, 0xFFFF0000); // ARGB format
 	//}
 
-	draw_pixel(20, 20, 0xFFFF0000); // ARGB format
+	// draw_pixel(20, 20, 0xFFFF0000); // ARGB format
 	// draw_rectangle(800, 800, 400, 150, 0xFFFF00FF); // ARGB format
 	// draw_grid(0xFF000000, 10); // ARGB format
 	draw_bg_points(0xFFCCCCCC); // ARGB format
