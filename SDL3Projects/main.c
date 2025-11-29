@@ -43,10 +43,27 @@ SDL_AppResult SDL_AppIterate(void* appstate) {
 	SDL_RenderClear(renderer);
 
 	// Drawing code can go here
+	cube_rotation.x += 0.005f;
+	cube_rotation.y += 0.01f;
+	cube_rotation.z += 0.0075f;
 	for (int i = 0; i < NUM_CUBE_POINTS; i++) {
-		Vector2D point2D = project(cube_points[i]);
-		draw_rectangle((int)point2D.x + (window_width/2), (int)point2D.y + (window_height/2), 4, 4, 0xFFFF00); // ARGB format
+		Vector3D rotated_point = vector3d_rotate_y(cube_points[i], cube_rotation.y);// Rotate the point around the cube's rotation angles
+		rotated_point = vector3d_rotate_x(rotated_point, cube_rotation.x);
+		rotated_point = vector3d_rotate_z(rotated_point, cube_rotation.z);
+		rotated_point.z -= camera_pos.z; // Adjust for camera position
+		Vector2D rotated_point2D = project(rotated_point);
+		// Use the projected points array if you need to separate the drawing-projection step
+		//projected_points[i] = rotated_point2D;
+		draw_rectangle((int)rotated_point2D.x + (window_width / 2), (int)rotated_point2D.y + (window_height / 2), 4, 4, 0xFFFF00); // ARGB format
 	}
+
+	// Draw the projected points (optional separated step, for clarity / debugging)
+	//for (int i = 0; i < NUM_CUBE_POINTS; i++) {
+	//	Vector2D projected_point = projected_points[i];
+	//	int screen_x = (int)(projected_point.x + ((float)window_width / 2));
+	//	int screen_y = (int)(projected_point.y + ((float)window_height / 2));
+	//	draw_rectangle(screen_x, screen_y, 4, 4, 0xFFFF0000); // ARGB format
+	//}
 
 	draw_pixel(20, 20, 0xFFFF0000); // ARGB format
 	// draw_rectangle(800, 800, 400, 150, 0xFFFF00FF); // ARGB format
